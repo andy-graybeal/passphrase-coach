@@ -60,7 +60,7 @@ def show_zxcvbn_feedback(passphrase):
     print("\nzxcvbn estimate")
     print("---------------")
     print(f"Score: {result['score']} out of 4")
-    print(f"Estimated guesses: {result['guesses']:,}")
+    print(f"Estimated guesses: {result['guesses']:,.0f}")
 
     if feedback["warning"]:
         print(f"Warning: {feedback['warning']}")

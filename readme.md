@@ -116,3 +116,31 @@ Choose an option:
 | Menu `1`; password `ThisOneIsNotInTheList` | Passes all three checks; no match in the common-password list. | Passes all three checks; no match in the common-password list| Passed1|
 | Menu `1`; blank password (press Enter) | Reports fewer than 15 characters. | Reports fewer than 15 characters. | Passed |
 | Menu `4` | Prints “Goodbye!” and exits. | It does print Goodbye! and quits | Passed |
+
+
+## How the program is organized
+
+<details>
+<summary>Function map</summary>
+
+```text
+main()
+├── check_entered_passphrase()
+│   └── check_passphrase(passphrase)
+│       ├── is_long_enough(passphrase)
+│       ├── check_hibp(passphrase)
+│       └── show_zxcvbn_feedback(passphrase)
+├── questions_and_faq()
+│   ├── load_data(FAQ_FILE)
+│   ├── choose_faq_answer(faq)
+│   │   └── show_faq_questions(faq)
+│   └── answer_question(text, faq)
+└── generate_passphrase()
+    ├── load_eff_words(WORD_FILE)
+    ├── roll_five_dice()              (repeated for six words)
+    └── check_passphrase(passphrase)  (if the user chooses to check it)
+```
+
+</details>
+
+The [program flowchart](flow.md) shows how the menu choices and results connect.

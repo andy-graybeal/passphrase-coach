@@ -1,2 +1,10 @@
-# .gitignore
+# Python-generated files
+__pycache__/
+*.py[cod]
 
+# Local Python environments
+.venv/
+venv/
+
+# Local test cache
+.pytest_cache/
