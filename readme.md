@@ -130,7 +130,8 @@ Password Coach checks a password, but your account security also depends on how 
 # Functions
 <details>
 <summary>Function Map</summary>
-```
+
+```text
 main()
 ├── check_entered_passphrase()
 │   └── check_passphrase(passphrase)
@@ -146,6 +147,7 @@ main()
     ├── roll_five_dice()              ← repeat for six words
     └── check_passphrase(passphrase)  ← if the user chooses to check it
 ```
+
 </details>
 
 
