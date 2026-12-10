@@ -1,9 +1,5 @@
 # Passphrase Coach
 
-> [!NOTE]
-> Passphrase Coach deliberately differs from three assignment requirements while demonstrating the intended programming skills elsewhere in the tool. [Read the design decisions](#why-passphrase-coach-differs-from-the-assignment).
-
-
 ## The client and the problem
 This is to help people who use passwords/passphrases.
 The problem is that passwords are too easy to guess with computers.
@@ -11,185 +7,112 @@ The problem is that passwords are too easy to guess with computers.
 ## Why it matters 
 Passwords are too easy for a computer to crack.  This may result in people losing money, data, etc.
 
-NIST SP 800-63B-4: Passwords
-AARP: FBI Report Shows Older Adults Hit Hardest by Internet Crime in 2025
-https://pages.nist.gov/800-63-4/sp800-63b/passwords
-https://journals.ala.org/ltr/article/viewFile/4550/5345
+AARP reports that “Older adults suffered the greatest financial impact from fraud last year,” citing the FBI’s 2025 Internet Crime Report. That makes cyber safety education especially relevant to the Nelsonville Senior Center. Passphrase Coach focuses on one part of that education, but anyone who uses passwords can benefit from it. [Source: AARP](https://www.aarp.org/money/scams-fraud/fbi-ftc-report-2025-losses/) [www.aarp.org](https://www.aarp.org/money/scams-fraud/fbi-ftc-report-2025-losses/?trk=article-ssr-frontend-pulse_little-text-block\)
 
-- Use atleast two facts from credible sources here.
+NIST says, “NIST guidance recommends that a password should be at least 15 characters long.” Passphrase Coach uses that minimum for its length check. [Source: NIST](https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password) [www.nist.gov](https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password)
+
+EFF says, “For disk encryption and your password manager, we recommend selecting a minimum of six words.” Passphrase Coach’s generator follows that six-word approach, choosing words randomly from EFF’s word list. [Source: EFF](https://ssd.eff.org/module/creating-strong-passwords) [ssd.eff.org](https://ssd.eff.org/module/creating-strong-passwords)
+
+
 
 ## What this tool does
-This tool will:
- - Verify that your password passes NIST muster.
- - that it isn't one of the popular 50 passwords
- - that the password doesn't contain repeated characters
- - hasn't been exposed to a breach
- - hold a FAQ
- - suggest a passphrase based on virtual dice throws and a word list of easy to remember and spell from the EFF.
 
- ## About the data
-  - This tool uses a word list based of of Seclists.
-  - This tool uses a word list from the EFF.
-  - This tool uses qualifiers based off NIST recommendations.
-  - When looking up data from an API it changes a password into a hash and only uses the first few characters of that hash.
-  - This tool does not store any user information.
+Passphrase Coach helps people choose passphrases without requiring uppercase letters, numbers, or symbols. Its menu lets you:
 
-  ## How to run
-  python app.py
-    - insert a sample of running the program and it's output
+- Check whether a passphrase is at least 15 characters long.
+- Check whether the entire passphrase has an exact match in the Have I Been Pwned (HIBP) breached-password database.
+- See zxcvbn’s estimate and advice about recognizable, easy-to-guess patterns. This advice does not create another pass/fail rule.
+- Browse the FAQ or ask a plain-language question.
+- Generate a six-word passphrase using virtual dice rolls and EFF’s word list.
 
-  Make sure the the word lists are in the same directory as the python script.
+A result with no HIBP match does not prove that a passphrase has never been exposed.
 
-## Known Limitations
+## About the data
 
+- Questions and answers are loaded from `FAQ.csv`, which can be edited without changing the Python code.
+- The generator loads its words from EFF’s dice-based word list.
+- For the HIBP lookup, Passphrase Coach hashes the entered passphrase locally. It sends only the first five characters of the hash, then checks the returned hash suffixes locally for an exact match.
+- Passphrase Coach does not save the passphrases people enter.
 
-## Testing
-| What you typed                                     | Expected result                                                           | Actual result                                                             | Pass or fail |
-| -------------------------------------------------- | ------------------------------------------------------------------------- | ------------------------------------------------------------------------- | ------------ |
-| Menu `1`; password `CorrectHorseBatteryStaple`     | Passes all three password checks.                                         | Passes all three checks                                                   | Passed       |
-| Menu `1`; password `shortpassword`                 | Reports fewer than 15 characters.                                         | Fewer than 15                                                             | Passes       |
-| Menu `1`; password `123456`                        | Reports fewer than 15 characters and a match in the common-password list. | Reports fewer than 15 characters and a match in the common-password list. | Passed       |
-| Menu `1`; password `abcdefghijklmaaa`              | Reports three identical characters in a row.                              | eports three identical characters in a row.                               | Passed       |
-| Menu `1`; password `aaa`                           | Reports fewer than 15 characters and three identical characters in a row. | Reports fewer than 15 characters and three identical characters in a row. | Passes       |
-| Menu `1`; password `PASSWORD`                      | Reports fewer than 15 characters.                                         | Reports fewer than 15 characters.                                         | Passed       |
-| Menu `1`; password `  CorrectHorseBatteryStaple  ` | Passes all three checks.                                                  | Passes all three checks.                                                  | Passed       |
-| Menu `1`; password `ThisOneIsNotInTheList`         | Passes all three checks; no match in the common-password list.            | Passes all three checks; no match in the common-password list             | Passed       |
-| Menu `1`; blank password (press Enter)             | Reports fewer than 15 characters.                                         | Reports fewer than 15 characters.                                         | Passed       |
-| Menu `4`                                           | Prints “Goodbye!” and exits.                                              | It does print Goodbye! and quits                                          | Passed       |
+## How to run
 
+1. Install Python if it is not already installed.
+2. In a terminal, open the project folder.
+3. Install the package listed in `requirements.txt`:
 
-## Design decision: password checks
+       python -m pip install -r requirements.txt
 
-The project instructions ask Password Coach to reject passwords that are mostly
-one repeated character and to check a local list of common passwords. I chose
-not to use the repeated-character rule because the purpose of this tool is to
-teach current NIST password guidance. NIST says password systems should not
-impose additional rules based on character patterns. Password Coach therefore
-does not reject a password solely because characters repeat.
+4. Keep `app.py`, `FAQ.csv`, `eff_large_wordlist.txt`, and `requirements.txt` together in the project folder.
+5. Start the program:
 
-I also chose HIBP Pwned Passwords in place of the assignment’s local
-common-password list. Password Coach will hash the password locally, send only
-the first five characters of its SHA-1 hash to HIBP, and compare the returned
-hash suffixes locally. This checks whether the entire password has an exact
-match in that database without sending the password itself. The tool requires
-an internet connection for this check. If the check cannot be completed, it
-will say so rather than report that the password passed.
+       python app.py
 
+## What it looks like when you run it
 
-## Why Passphrase Coach differs from the assignment
+```bash
+Passphrase Coach
+1. Check a passphrase
+2. Questions and FAQ
+3. Generate a passphrase
+4. Quit
+Choose an option: 1
+Enter a passphrase to check:
 
-Assignment Option 4 asks for three things that I chose to handle differently. My goal is to teach current NIST password guidance, so I want readers to see exactly what the assignment requires and why I changed it.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Passphrase check results
+------------------------
 
-1. **Local common-password list:** The assignment asks for a local list of at least 50 common passwords. A local list is not contrary to NIST guidance, but checking only 50 passwords offers limited coverage. NIST calls for screening against known common, expected, or compromised passwords. I chose HIBP’s database of exposed passwords for this check. Passphrase Coach hashes the password locally, sends only the first five characters of the hash to HIBP, and compares the returned hash suffixes locally. Neither the password nor its complete hash is sent.
+Length — Is it at least 15 characters?
+PASS — at least 15 characters
 
-2. **Repeated-character rejection:** The assignment asks the tool to reject passwords made mostly of one repeated character. This is the requirement I disagree with on NIST grounds: it makes a character pattern an automatic reason to reject a password, while NIST says not to impose additional composition rules. I incorporated zxcvbn to instead identify repeated and other recognizable patterns and explain why they may be easy to guess.
+HIBP — Was it found in the breached-password list?
+PASS — no exact match found.
 
-3. **Weak, fair, or strong rating:** The assignment asks the tool to assign one of these labels. NIST does not prohibit strength feedback, but I chose not to turn limited checks into a single verdict. Passphrase Coach reports the 15-character result, the HIBP result, and zxcvbn’s advice separately so the user can understand what each one means.
+zxcvbn estimate
+---------------
+Score: 2 out of 4
+Estimated guesses: 34,199,614
+Warning: This is similar to a commonly used password.
+Suggestion: Add another word or two. Uncommon words are better.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
 
-### How I addressed the programming goals
-
-I did not implement those three assignment requirements exactly as written. My interpretation is that they were intended to practice loading data, examining a password, making decisions, and explaining the results. I used those skills elsewhere in Passphrase Coach while keeping its password advice consistent with the NIST guidance I chose to follow.
-
-| Assignment requirement I changed  | Programming goal I inferred                     | Where I demonstrate it                                                                                                                                |
-| --------------------------------- | ----------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Load a local common-password list | Read and handle data files                      | My code loads `FAQ.csv` for questions and answers and reads the EFF word list for passphrase generation.                                              |
-| Reject repeated characters        | Examine input and respond to what is found      | My code checks length and acts on the HIBP result. zxcvbn identifies patterns and supplies advice; I do not claim that I wrote its pattern detection. |
-| Assign weak, fair, or strong      | Use conditions to choose and explain an outcome | My code reports the length and HIBP outcomes separately, including the case where HIBP cannot complete the check.                                     |
-
-## Why Password Coach uses zxcvbn
-
-Password Coach uses zxcvbn to help explain why a password might be easy to guess. Instead of rewarding a required mix of uppercase letters, numbers, and symbols, zxcvbn looks for patterns such as common words, dates, keyboard sequences, and repeated sequences. This supports the purpose of Password Coach: teaching people to think about predictability rather than following an old complexity checklist.
-
-zxcvbn’s warnings and suggestions are shown as additional guidance. They do not replace Password Coach’s two checks: the password must contain at least 15 characters, and the HIBP check must complete without finding an exact match. Password Coach does not display zxcvbn’s score or estimated cracking time because those figures could suggest more certainty than they provide.
-
-## Other ways to protect your accounts
-
-Password Coach checks a password, but your account security also depends on how you use it.
-
-- **Use a password manager** to generate and store a different password for each account. You only need to remember the manager’s master password.
-- **Turn on multifactor authentication (MFA)** when available. It adds another step to signing in.
-- **Consider passkeys** when a service offers them. They let you sign in without typing a password and can help protect against phishing.
-
-## Sources and further reading
-
-### NIST
-- [NIST SP 800-63B: Passwords](https://pages.nist.gov/800-63-4/sp800-63b.html) — The current guidance behind Password Coach’s length check, screening, and decision not to require a mix of character types.
-- [NIST: Strength of Passwords](https://pages.nist.gov/800-63-4/sp800-63b/passwords/) — Explains why composition rules can lead to predictable choices and why estimating the strength of a person’s chosen password is difficult.
-### EFF
-- [EFF: Dice-Generated Passphrases](https://www.eff.org/dice) — Shows the five-dice lookup method and links to the long word list used for six-word passphrases.
-- [EFF: Creating Strong Passwords](https://ssd.eff.org/module/creating-strong-passwords) — Explains random-word passphrases and password managers for readers who want more practical guidance.
-- [EFF: Animated guide to making a passphrase with dice](https://ssd.eff.org/module/animated-overview-how-make-super-secure-password-using-dice) — Shows how dice rolls and a word list become a passphrase.
-### zxcvbn
-- [zxcvbn: Original project](https://github.com/dropbox/zxcvbn) — Explains the pattern-based approach and the feedback it provides.
-- [zxcvbn: Python implementation](https://github.com/dwolfhub/zxcvbn-python) — Documents the Python library used by Password Coach.
-- [zxcvbn research paper](https://www.usenix.org/conference/usenixsecurity16/technical-sessions/presentation/wheeler) — Describes how the estimator was designed and evaluated.
-
-### xkcd ... of course
-- [xkcd: Password Strength](https://xkcd.com/936/) — The “correct horse battery staple” comic. It illustrates memorable passphrases; don’t use its famous example as an actual password.
-
-# Functions
-
-```text
-main()
-├── check_entered_passphrase()
-│   └── check_passphrase(passphrase)
-│       ├── is_long_enough(passphrase)
-│       ├── check_hibp(passphrase)
-│       └── show_zxcvbn_feedback(passphrase)
-├── questions_and_faq()
-│   ├── load_data("FAQ.csv")
-│   ├── show_faq_questions()
-│   └── answer_question(text)
-└── generate_passphrase()
-    ├── load_eff_words()
-    ├── roll_five_dice()              ← repeat for six words
-    └── check_passphrase(passphrase)  ← if the user chooses to check it
+Passphrase Coach
+1. Check a passphrase
+2. Questions and FAQ
+3. Generate a passphrase
+4. Quit
+Choose an option:
 ```
 
+### Milestone 3 test results
+
+| What I tried | Expected result | Actual result | Pass or fail |
+|---|---|---|---|
+| Asked about multifactor authentication with `abotu` in the question | Find the MFA answer despite the unrelated typo | Displayed the MFA answer | Passed |
+| Asked `what are passkeys?` | Match the plural keyword | Displayed the passkey answer | Passed |
+| Asked an unrelated question | Give an example question and offer FAQ choices | Suggested “What is MFA?” and showed FAQ choices | Passed |
+| Generated a passphrase and answered `n` | Show six words and return to the menu | Showed six words and returned to the menu | Passed |
+| Generated a passphrase and answered `y` | Check the generated phrase | Displayed Length, HIBP, and zxcvbn results | Passed |
+| Entered `banana` at the main menu | Give a friendly error and show the menu again | Printed the menu-choice message and showed the menu again | Passed |
+| Checked a 14-character test phrase | Report that it is shorter than 15 characters | Length: FAIL | Passed |
+| Checked a 15-character test phrase | Accept the exact length boundary | Length: PASS | Passed |
+| Checked a known breached test phrase | Report an exact HIBP match | HIBP: FAIL — exact match found | Passed |
+| Browsed the FAQ and selected question 6 | Show the selected question above its answer | Showed question 6 above its answer | Passed |
+| Typed `thirteen` as an FAQ number | Request a number without crashing | Printed “Please enter a number from the list” and returned to the menu | Passed |
+| Temporarily made `FAQ.csv` unavailable and chose option 2 | Explain the missing file and return to the menu | Printed “Could not load the FAQ” and returned to the menu | Passed |
 
 
 
-
-# Flowchart
-
-```mermaid
-flowchart TD
-    A["Passphrase Coach menu"] --> B["1. Check a passphrase"]
-    A --> C["2. Questions and FAQ"]
-    A --> D["3. Generate a passphrase"]
-    A --> E["4. Quit"]
-
-    B --> F["Check for at least 15 characters"]
-    F --> G["Hash locally; send hash prefix to HIBP"]
-    G --> H{"HIBP check completed?"}
-    H -->|No| I["Breach check failed. HIBP may be unavailable, or Passphrase Coach may need updating. Please try again later."]
-    H -->|Yes| J{"15+ characters and no HIBP match?"}
-    J -->|Yes| K["Report both checks passed"]
-    J -->|No| L["Explain failed check; suggest new dice rolls"]
-    K --> M["Show any zxcvbn advice"]
-    L --> M
-    I --> BC["Return to menu"]
-    M --> BC
-
-    C --> N["Load FAQ.csv"]
-    N --> O{"Browse FAQ or ask a question?"}
-    O -->|Browse| P["Show numbered questions"]
-    P --> Q["Choose a number"]
-    Q --> R["Show answer"]
-    O -->|Ask| S["Type a question"]
-    S --> T{"FAQ match found?"}
-    T -->|Yes| R
-    T -->|No| U["Explain no match; show numbered questions"]
-    U --> Q
-    R --> FC["Return to menu"]
-
-    D --> V["Roll five virtual dice"]
-    V --> W["Look up word in EFF list"]
-    W --> X{"Six words collected?"}
-    X -->|No| V
-    X -->|Yes| Y["Show generated passphrase"]
-    Y --> Z{"Check this passphrase?"}
-    Z -->|Yes| F
-    Z -->|No| GC["Return to menu"]
-```
-
+## Milestones 1–2 historical test results
+| What you typed | Expected result | Actual result | Pass or fail |
+|---|---|---|---|
+| Menu `1`; password `CorrectHorseBatteryStaple` | Passes all three password checks. | Passes all three checks | Passed |
+| Menu `1`; password `shortpassword` | Reports fewer than 15 characters. | Fewer than 15 | Passes |
+| Menu `1`; password `123456` | Reports fewer than 15 characters and a match in the common-password list. | Reports fewer than 15 characters and a match in the common-password list.| Passed |
+| Menu `1`; password `abcdefghijklmaaa` | Reports three identical characters in a row. | eports three identical characters in a row. | Passed |
+| Menu `1`; password `aaa` | Reports fewer than 15 characters and three identical characters in a row. | Reports fewer than 15 characters and three identical characters in a row. | Passes |
+| Menu `1`; password `PASSWORD` | Reports fewer than 15 characters. |Reports fewer than 15 characters.  | Passed |
+| Menu `1`; password `  CorrectHorseBatteryStaple  ` | Passes all three checks. | Passes all three checks. | Passed |
+| Menu `1`; password `ThisOneIsNotInTheList` | Passes all three checks; no match in the common-password list. | Passes all three checks; no match in the common-password list| Passed1|
+| Menu `1`; blank password (press Enter) | Reports fewer than 15 characters. | Reports fewer than 15 characters. | Passed |
+| Menu `4` | Prints “Goodbye!” and exits. | It does print Goodbye! and quits | Passed |
