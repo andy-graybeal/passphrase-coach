@@ -168,6 +168,8 @@ flowchart TD
     J -->|No| L["Explain failed check; suggest new dice rolls"]
     K --> M["Show any zxcvbn advice"]
     L --> M
+    I --> BC["Return to menu"]
+    M --> BC
 
     C --> N["Load FAQ.csv"]
     N --> O{"Browse FAQ or ask a question?"}
@@ -179,6 +181,7 @@ flowchart TD
     T -->|Yes| R
     T -->|No| U["Explain no match; show numbered questions"]
     U --> Q
+    R --> FC["Return to menu"]
 
     D --> V["Roll five virtual dice"]
     V --> W["Look up word in EFF list"]
@@ -187,6 +190,6 @@ flowchart TD
     X -->|Yes| Y["Show generated passphrase"]
     Y --> Z{"Check this passphrase?"}
     Z -->|Yes| F
-    Z -->|No| A
+    Z -->|No| GC["Return to menu"]
 ```
 
