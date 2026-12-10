@@ -149,7 +149,33 @@ main()
 </details>
 
 
-
+```bash
+[ec2-user@ip-172-31-31-229 ~]$ ./m2_health.sh
+=== Service status ===
+nginx: running
+sshd: running
+=== Free space ===
+Filesystem Size Used Avail Use% Mounted on
+/dev/nvme0n1p1 8.0G 1.7G 6.3G 22% /
+/dev/nvme1n1 960M 40M 921M 5% /srv/data
+=== Listening TCP ports ===
+State Recv-Q Send-Q Local Address:Port
+Peer Address:Port
+LISTEN 0 511 0.0.0.0:80
+0.0.0.0:*
+LISTEN 0 128 0.0.0.0:22
+0.0.0.0:*
+LISTEN 0 511 [::]:80
+[::]:*
+LISTEN 0 128 [::]:22
+[::]:*
+[ec2-user@ip-172-31-31-229 ~]$ id; hostname; date
+uid=1000(ec2-user) gid=1000(ec2-user) groups=1000(ec2-user),4(adm),10(wheel),190(systemd-
+journal) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+ip-172-31-31-229.ec2.internal
+Fri Nov 20 18:47:23 UTC 2026
+[ec2-user@ip-172-31-31-229 ~]$
+```
 
 
 
