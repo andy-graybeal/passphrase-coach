@@ -127,8 +127,33 @@ Password Coach checks a password, but your account security also depends on how 
 ### xkcd ... of course
 - [xkcd: Password Strength](https://xkcd.com/936/) — The “correct horse battery staple” comic. It illustrates memorable passphrases; don’t use its famous example as an actual password.
 
+# Functions
+<details>
+<summary>Function Map</summary>
 
-Flowchart
+main()
+├── check_entered_passphrase()
+│   └── check_passphrase(passphrase)
+│       ├── is_long_enough(passphrase)
+│       ├── check_hibp(passphrase)
+│       └── show_zxcvbn_feedback(passphrase)
+├── questions_and_faq()
+│   ├── load_data("FAQ.csv")
+│   ├── show_faq_questions()
+│   └── answer_question(text)
+└── generate_passphrase()
+    ├── load_eff_words()
+    ├── roll_five_dice()              ← repeat for six words
+    └── check_passphrase(passphrase)  ← if the user chooses to check it
+
+</details>
+
+
+
+
+
+
+# Flowchart
 
 ```mermaid
 flowchart TD
