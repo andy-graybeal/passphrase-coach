@@ -1,4 +1,4 @@
-# Password Coach
+# Passphrase Coach
 
 ## The client and the problem
 This is to help people who use passwords/passphrases.
@@ -7,39 +7,103 @@ The problem is that passwords are too easy to guess with computers.
 ## Why it matters 
 Passwords are too easy for a computer to crack.  This may result in people losing money, data, etc.
 
-NIST SP 800-63B-4: Passwords
-AARP: FBI Report Shows Older Adults Hit Hardest by Internet Crime in 2025
-https://pages.nist.gov/800-63-4/sp800-63b/passwords
-https://journals.ala.org/ltr/article/viewFile/4550/5345
+AARP reports that “Older adults suffered the greatest financial impact from fraud last year,” citing the FBI’s 2025 Internet Crime Report. That makes cyber safety education especially relevant to the Nelsonville Senior Center. Passphrase Coach focuses on one part of that education, but anyone who uses passwords can benefit from it. [Source: AARP](https://www.aarp.org/money/scams-fraud/fbi-ftc-report-2025-losses/) [www.aarp.org](https://www.aarp.org/money/scams-fraud/fbi-ftc-report-2025-losses/?trk=article-ssr-frontend-pulse_little-text-block\)
 
-- Use atleast two facts from credible sources here.
+NIST says, “NIST guidance recommends that a password should be at least 15 characters long.” Passphrase Coach uses that minimum for its length check. [Source: NIST](https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password) [www.nist.gov](https://www.nist.gov/cybersecurity-and-privacy/how-do-i-create-good-password)
+
+EFF says, “For disk encryption and your password manager, we recommend selecting a minimum of six words.” Passphrase Coach’s generator follows that six-word approach, choosing words randomly from EFF’s word list. [Source: EFF](https://ssd.eff.org/module/creating-strong-passwords) [ssd.eff.org](https://ssd.eff.org/module/creating-strong-passwords)
+
+
 
 ## What this tool does
-This tool will:
- - Verify that your password passes NIST muster.
- - that it isn't one of the popular 50 passwords
- - that the password doesn't contain repeated characters
- - hasn't been exposed to a breach
- - hold a FAQ
- - suggest a passphrase based on virtual dice throws and a word list of easy to remember and spell words from the EFF.
 
- ## About the data
-  - This tool uses a word list based of of Seclists.
-  - This tool uses a word list from the EFF.
-  - This tool uses qualifiers based off NIST recommendations.
-  - When looking up data from an API it changes a password into a hash and only uses the first few characters of that hash.
-  - This tool does not store any user information.
+Passphrase Coach helps people choose passphrases without requiring uppercase letters, numbers, or symbols. Its menu lets you:
 
-  ## How to run
-  python app.py
-    - insert a sample of running the program and it's output
+- Check whether a passphrase is at least 15 characters long.
+- Check whether the entire passphrase has an exact match in the Have I Been Pwned (HIBP) breached-password database.
+- See zxcvbn’s estimate and advice about recognizable, easy-to-guess patterns. This advice does not create another pass/fail rule.
+- Browse the FAQ or ask a plain-language question.
+- Generate a six-word passphrase using virtual dice rolls and EFF’s word list.
 
-  Make sure the the word lists are in the same directory as the python script.
+A result with no HIBP match does not prove that a passphrase has never been exposed.
+
+## About the data
+
+- Questions and answers are loaded from `FAQ.csv`, which can be edited without changing the Python code.
+- The generator loads its words from EFF’s dice-based word list.
+- For the HIBP lookup, Passphrase Coach hashes the entered passphrase locally. It sends only the first five characters of the hash, then checks the returned hash suffixes locally for an exact match.
+- Passphrase Coach does not save the passphrases people enter.
+
+## How to run
+
+1. Install Python if it is not already installed.
+2. In a terminal, open the project folder.
+3. Install the package listed in `requirements.txt`:
+
+       python -m pip install -r requirements.txt
+
+4. Keep `app.py`, `FAQ.csv`, `eff_large_wordlist.txt`, and `requirements.txt` together in the project folder.
+5. Start the program:
+
+       python app.py
+
+## What it looks like when you run it
+
+```bash
+Passphrase Coach
+1. Check a passphrase
+2. Questions and FAQ
+3. Generate a passphrase
+4. Quit
+Choose an option: 1
+Enter a passphrase to check:
+
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Passphrase check results
+------------------------
+
+Length — Is it at least 15 characters?
+PASS — at least 15 characters
+
+HIBP — Was it found in the breached-password list?
+PASS — no exact match found.
+
+zxcvbn estimate
+---------------
+Score: 2 out of 4
+Estimated guesses: 34,199,614
+Warning: This is similar to a commonly used password.
+Suggestion: Add another word or two. Uncommon words are better.
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+
+Passphrase Coach
+1. Check a passphrase
+2. Questions and FAQ
+3. Generate a passphrase
+4. Quit
+Choose an option:
+```
+
+### Milestone 3 test results
+
+| What I tried | Expected result | Actual result | Pass or fail |
+|---|---|---|---|
+| Asked about multifactor authentication with `abotu` in the question | Find the MFA answer despite the unrelated typo | Displayed the MFA answer | Passed |
+| Asked `what are passkeys?` | Match the plural keyword | Displayed the passkey answer | Passed |
+| Asked an unrelated question | Give an example question and offer FAQ choices | Suggested “What is MFA?” and showed FAQ choices | Passed |
+| Generated a passphrase and answered `n` | Show six words and return to the menu | Showed six words and returned to the menu | Passed |
+| Generated a passphrase and answered `y` | Check the generated phrase | Displayed Length, HIBP, and zxcvbn results | Passed |
+| Entered `banana` at the main menu | Give a friendly error and show the menu again | Printed the menu-choice message and showed the menu again | Passed |
+| Checked a 14-character test phrase | Report that it is shorter than 15 characters | Length: FAIL | Passed |
+| Checked a 15-character test phrase | Accept the exact length boundary | Length: PASS | Passed |
+| Checked a known breached test phrase | Report an exact HIBP match | HIBP: FAIL — exact match found | Passed |
+| Browsed the FAQ and selected question 6 | Show the selected question above its answer | Showed question 6 above its answer | Passed |
+| Typed `thirteen` as an FAQ number | Request a number without crashing | Printed “Please enter a number from the list” and returned to the menu | Passed |
+| Temporarily made `FAQ.csv` unavailable and chose option 2 | Explain the missing file and return to the menu | Printed “Could not load the FAQ” and returned to the menu | Passed |
 
 
 
-
-## Testing
+## Milestones 1–2 historical test results
 | What you typed | Expected result | Actual result | Pass or fail |
 |---|---|---|---|
 | Menu `1`; password `CorrectHorseBatteryStaple` | Passes all three password checks. | Passes all three checks | Passed |
