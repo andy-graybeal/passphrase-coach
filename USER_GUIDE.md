@@ -19,10 +19,11 @@ Passphrase Coach helps workshop participants check a passphrase, find answers to
    **Linux:**
 
    ```bash
-   python -m venv .venv
+   python3 -m venv .venv
    .venv/bin/python -m pip install -r requirements.txt
    .venv/bin/python app.py
    ```
+
 
 4. The numbered menu appears. Type a menu number and press Enter. To start the program again later, open a terminal in the project folder and run the last command for your computer.
 
@@ -64,3 +65,5 @@ The generator's words come from `eff_large_wordlist.txt`. Keep that file with th
 Passphrase Coach cannot tell whether you reused a passphrase, whether someone knows it, or whether it will be accepted by a particular website. zxcvbn's score and guess count are estimates, not guarantees.
 
 If the breach lookup cannot be completed, check the internet connection and try again later. Do not treat an incomplete lookup as a pass. If the program says it cannot load the FAQ or EFF word list, check that the files are in the project folder and have their original filenames. If setup fails, confirm Python is installed and repeat the installation command for your computer.
+
+On Debian or Ubuntu, if creating `.venv` says `ensurepip` is unavailable, install the `python3-venv` package (or the version-specific package named in the error), then repeat the setup commands.
