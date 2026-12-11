@@ -86,6 +86,7 @@ Choose an option:
 
 ### Milestone 3 test results
 
+
 | What I tried | Expected result | Actual result | Pass or fail |
 |---|---|---|---|
 | Asked about multifactor authentication with `abotu` in the question | Find the MFA answer despite the unrelated typo | Displayed the MFA answer | Passed |
@@ -116,3 +117,45 @@ Choose an option:
 | Menu `1`; password `ThisOneIsNotInTheList` | Passes all three checks; no match in the common-password list. | Passes all three checks; no match in the common-password list| Passed1|
 | Menu `1`; blank password (press Enter) | Reports fewer than 15 characters. | Reports fewer than 15 characters. | Passed |
 | Menu `4` | Prints “Goodbye!” and exits. | It does print Goodbye! and quits | Passed |
+
+
+### Fresh-download check
+
+On a Linux VM, I downloaded a fresh ZIP of the `final-release` branch, installed `zxcvbn` from `requirements.txt`, and completed all three client tasks: checking a passphrase, asking an FAQ question, and generating a passphrase. The HIBP lookup completed. The VM needed its Python venv package installed, so I added that troubleshooting step to the User Guide.
+
+
+
+
+## How the program is organized
+
+<details>
+<summary>Function map</summary>
+
+```text
+main()
+├── check_entered_passphrase()
+│   └── check_passphrase(passphrase)
+│       ├── is_long_enough(passphrase)
+│       ├── check_hibp(passphrase)
+│       └── show_zxcvbn_feedback(passphrase)
+├── questions_and_faq()
+│   ├── load_data(FAQ_FILE)
+│   ├── choose_faq_answer(faq)
+│   │   └── show_faq_questions(faq)
+│   └── answer_question(text, faq)
+└── generate_passphrase()
+    ├── load_eff_words(WORD_FILE)
+    ├── roll_five_dice()              (repeated for six words)
+    └── check_passphrase(passphrase)  (if the user chooses to check it)
+```
+
+</details>
+
+The [program flowchart](flow.md) shows how the menu choices and results connect.
+
+
+## Service Learning Reflection
+
+Passphrase Coach is a service learning project for my Python class at Hocking College. The assignment imagines a cyber safety workshop at the Nelsonville Senior Center as its client. I built the tool to help participants choose and evaluate passphrases without relying on old rules about capital letters, numbers, or symbols. Although that setting shaped the program, anyone learning to protect an online account could use its checks, FAQ, and six-word generator.
+
+Building Passphrase Coach taught me that security advice must make sense to the person using it. Someone using the program should understand what each result means and what to do next, while staff should be able to update the FAQ without editing Python. This connects to real cybersecurity and IT work: tools need to handle unavailable services and missing files, explain their limits honestly, protect information people enter, and include instructions someone else can follow.
